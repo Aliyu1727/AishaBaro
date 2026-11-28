@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005b2a">
+  <meta name="description" content="Aisha Hussain Baro's first 100 days of purposeful leadership at ADUSTECH Students' Union Government.">
+  <link rel="icon" type="image/jpeg" href="assets/images/SUGLogo.jpeg">
+  <title>100 Days of Purposeful Leadership | Aisha Hussain Baro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Keep the university palette in one place so it is easy to change.
+    tailwind.config = { theme: { extend: { colors: { forest: '#005B2A', green: '#00843D', leaf: '#EAF5EE', gold: '#D4AF37', ink: '#202820' }, fontFamily: { display: ['Georgia', 'serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-ink antialiased">
+  <header class="site-header" id="home">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Aisha Baro, home"><img class="brand-mark header-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><span><b>ALPHA</b><small>VICE PRESIDENT · ADUSTECH SUG</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a><a href="#milestone">Our Milestone</a><a href="#impact">Our Impact</a><a href="#gallery">Gallery</a><a href="#voice">People's Voice</a><a href="#next">Next 100 Days</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> A MILESTONE WORTH REFLECTING ON</p>
+        <h1>100 days of<br><em>purposeful</em><br>leadership.</h1>
+        <p class="hero-intro">A journey of service, commitment and impact — shaped by the students we represent.</p>
+        <div class="hero-person"><span class="gold-rule"></span><div><strong>AISHA HUSSAIN BARO (ALPHA)</strong><small>Vice President, ADUSTECH Students' Union Government</small></div></div>
+        <div class="button-row"><a class="button button-green" href="#milestone">Explore our journey <span>↘</span></a><a class="button button-outline" href="#voice">Share your experience</a></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Portrait of Aisha Hussain Baro">
+        <div class="portrait-frame"><div class="portrait-halo"></div><img class="portrait-photo" src="assets/images/Aisha.jpeg" alt="Aisha Hussain Baro (Alpha), Vice President of ADUSTECH SUG"><div class="portrait-label"><span class="label-star">✳</span><span>100 DAYS<br><b>OF SERVICE</b></span></div></div>
+        <div class="hero-note">FROM STUDENT,<br>FOR STUDENTS.</div>
+      </div>
+      <div class="hero-index">01 <span></span> 07</div>
+    </section>
+
+    <section class="milestone section-wrap" id="milestone">
+      <div class="section-kicker">A MOMENT TO PAUSE & REFLECT <span>✳</span></div>
+      <h2>100 days. One purpose.<br><em>Service to students.</em></h2>
+      <p class="milestone-copy">100 days ago, we accepted the responsibility to serve, represent and make a difference. Today, we reflect on the journey, the progress and the work that continues.</p>
+      <div class="milestone-stamp"><span>100</span><small>DAYS<br>TOGETHER</small></div>
+    </section>
+
+    <section class="impact-section section-wrap" id="impact">
+      <div class="section-heading"><div><p class="eyebrow">WHAT WE'VE BEEN WORKING ON</p><h2>Our impact <em>so far.</em></h2></div><p>Every conversation, visit and initiative is a step toward a campus where every student can thrive.</p></div>
+      <div class="impact-grid" id="impact-grid"></div>
+    </section>
+
+    <section class="gallery-section section-wrap" id="gallery">
+      <div class="section-heading"><div><p class="eyebrow">MOMENTS THAT MATTER</p><h2>Behind the <em>scenes.</em></h2></div><p>A glimpse into the engagements, activities and experiences that shaped our first 100 days.</p></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="placeholder-note">Gallery tiles are placeholders. Replace them with your own event photographs in <code>js/main.js</code>.</p>
+    </section>
+
+    <section class="voice-section section-wrap" id="voice">
+      <div class="voice-intro"><p class="eyebrow">THIS SPACE BELONGS TO YOU</p><h2>100 days.<br><em>Your voice matters.</em></h2><p>Leadership is not about what we say we have done; it is also about what the people we serve have experienced.</p><div class="voice-aside"><span>“</span><p>Your honest feedback helps us understand what is working and where we need to do better.</p></div></div>
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <div class="form-heading"><span class="form-step">01 / YOUR FEEDBACK</span><h3>Tell us about your experience</h3><p>Fields marked <b>*</b> are required. You can submit anonymously.</p></div>
+        <div class="form-grid">
+          <label class="field">Full name <span class="optional">OPTIONAL</span><input name="name" maxlength="80" placeholder="Your name"></label>
+          <label class="field">Faculty <b>*</b><input name="faculty" required maxlength="100" placeholder="Your faculty"></label>
+          <label class="field">Department <b>*</b><input name="department" required maxlength="100" placeholder="Your department"></label>
+          <label class="field">Level of study <b>*</b><select name="level" required><option value="">Select your level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>Postgraduate</option><option>Other</option></select></label>
+          <label class="field full-field">Feedback category <b>*</b><select name="category" required><option value="">Choose a category</option><option>Student Welfare</option><option>Academic Issues</option><option>Female Student Development</option><option>Environmental Sustainability</option><option>Digital Skills and Entrepreneurship</option><option>Campus Development</option><option>Leadership and Accountability</option><option>General Suggestions</option><option>Other</option></select></label>
+          <label class="field full-field">How would you describe your experience with the SUG Vice President's leadership? <b>*</b><textarea name="experience" required maxlength="700" rows="3" placeholder="Share your experience (up to 700 characters)"></textarea><small class="char-count">0 / 700</small></label>
+          <label class="field full-field">What positive impact or improvement have you personally experienced? <span class="optional">OPTIONAL</span><textarea name="impact" maxlength="500" rows="2" placeholder="Tell us what has made a difference (up to 500 characters)"></textarea><small class="char-count">0 / 500</small></label>
+          <label class="field full-field">What challenges or concerns would you like the Vice President to address? <b>*</b><textarea name="challenges" required maxlength="700" rows="3" placeholder="What needs attention? (up to 700 characters)"></textarea><small class="char-count">0 / 700</small></label>
+          <label class="field full-field">What recommendations would you suggest for the next 100 days? <span class="optional">OPTIONAL</span><textarea name="recommendations" maxlength="500" rows="2" placeholder="Your ideas for the next chapter (up to 500 characters)"></textarea><small class="char-count">0 / 500</small></label>
+          <fieldset class="field full-field follow-up"><legend>Would you like the SUG Vice President's office to follow up? <b>*</b></legend><label><input type="radio" name="followup" value="no" checked> No, thank you</label><label><input type="radio" name="followup" value="yes"> Yes, please</label></fieldset>
+          <label class="field full-field hidden" id="contact-field">Contact information <span class="optional">OPTIONAL</span><input name="contact" maxlength="150" placeholder="Email address or phone number"></label>
+        </div>
+        <p class="privacy-note"><span>♧</span> Your feedback is treated with care. Do not include sensitive personal information. Names and contact details are optional.</p>
+        <div class="form-bottom"><button class="button button-green" type="submit"><span class="submit-label">Send my feedback</span><span class="spinner hidden" aria-hidden="true"></span><span>↗</span></button><p id="form-message" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+
+    <section class="next-section section-wrap" id="next">
+      <div class="section-heading"><div><p class="eyebrow">THE WORK CONTINUES</p><h2>The journey <em>continues.</em></h2></div><p>Our commitment to student service does not end here. The next chapter is about strengthening our efforts and delivering meaningful improvements.</p></div>
+      <div class="priority-list" id="priority-list"></div>
+    </section>
+
+    <section class="closing section-wrap">
+      <img class="closing-mark closing-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><p class="eyebrow">THANK YOU FOR THE TRUST</p><h2>100 days down.<br><em>A lifetime of service ahead.</em></h2><p>Thank you for the trust, support and constructive feedback.</p><strong class="closing-name">AISHA HUSSAIN BARO (ALPHA)</strong><span class="closing-role">Vice President, ADUSTECH SUG</span><p class="slogan">FROM STUDENT, FOR STUDENTS, WITH STUDENTS.</p><a class="button button-gold" href="#voice">Share your experience <span>↗</span></a>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-top"><a class="brand footer-brand" href="#home"><img class="brand-mark header-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><span><b>AISHA BARO</b><small>VICE PRESIDENT · ADUSTECH SUG</small></span></a><div class="footer-links"><a href="#milestone">Milestone</a><a href="#impact">Our Impact</a><a href="#gallery">Gallery</a><a href="#voice">People's Voice</a><a href="#next">Next 100 Days</a></div><div class="social-links"><a href="#" aria-label="Instagram placeholder">ig</a><a href="#" aria-label="Facebook placeholder">f</a><a href="#" aria-label="X placeholder">𝕏</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Aisha Hussain Baro. All rights reserved.</span><span>Made with purpose, for students.</span></div></footer>
+
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" aria-label="Close image">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><div class="lightbox-content"><div class="lightbox-art"></div><p class="lightbox-caption"></p></div><button class="lightbox-next" aria-label="Next image">›</button></dialog>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
