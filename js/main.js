@@ -2,9 +2,8 @@
   EASY CUSTOMIZATION
   1. Update the initiative and priority text below.
   2. Add gallery photos by setting photo to a local path, e.g. "assets/images/meeting.jpg".
-  3. Set FEEDBACK_ENDPOINT to your secure server URL when one is available.
+  3. Netlify Forms receives the feedback through the form named below.
 */
-const FEEDBACK_ENDPOINT = ""; // Keep secrets on the server; never put private keys here.
 
 const initiatives = [
   { icon: "leaf", title: "Green ADUSTECH", text: "Tree planting and environmental sustainability for a greener campus." },
@@ -115,22 +114,22 @@ form.addEventListener("submit", async event => {
     formMessage.className = "error";
     return;
   }
-  const payload = Object.fromEntries(new FormData(form).entries());
   const label = submitButton.querySelector(".submit-label");
   const spinner = submitButton.querySelector(".spinner");
   submitButton.disabled = true; label.textContent = "Sending…"; spinner.classList.remove("hidden");
   try {
-    if (!FEEDBACK_ENDPOINT) {
-      // Preview mode does not transmit or save personal information.
-      await new Promise(resolve => setTimeout(resolve, 450));
-      formMessage.textContent = "Preview only: feedback is not being saved yet. Configure FEEDBACK_ENDPOINT in js/main.js to enable submissions.";
-    } else {
-      const response = await fetch(FEEDBACK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!response.ok) throw new Error("The server could not accept this feedback.");
-      form.reset(); form.querySelectorAll(".char-count").forEach(counter => counter.textContent = `0 / ${counter.parentElement.querySelector("textarea").maxLength}`);
-      contactField.classList.add("hidden");
-      formMessage.textContent = "Thank you. Your feedback has been received.";
-    }
+    // Netlify Forms expects URL-encoded fields. The form must be deployed once
+    // with its data-netlify attribute so Netlify can detect it during the build.
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!response.ok) throw new Error("The server could not accept this feedback.");
+    form.reset();
+    form.querySelectorAll(".char-count").forEach(counter => counter.textContent = `0 / ${counter.parentElement.querySelector("textarea").maxLength}`);
+    contactField.classList.add("hidden");
+    formMessage.textContent = "Thank you. Your feedback has been received.";
   } catch (error) {
     formMessage.textContent = "We couldn't send your feedback. Please try again later.";
     formMessage.className = "error";

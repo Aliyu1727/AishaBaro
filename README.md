@@ -17,9 +17,9 @@ Open `index.html` in a modern browser. Tailwind's browser CDN and Google Fonts a
 
 ## Feedback form and privacy
 
-The form checks required fields in the browser, tracks text length, and only displays contact information when follow-up is requested. It does not include a matriculation number field.
+The form checks required fields in the browser, tracks text length, only displays contact information when follow-up is requested, and does not include a matriculation number field. It submits to Netlify Forms under the name `student-feedback`; submissions appear in the Netlify dashboard for the site.
 
-By default, the form is in **preview mode**: it does not transmit or save responses and says so after submit. To collect feedback, deploy a secure backend endpoint and set `FEEDBACK_ENDPOINT` near the top of `js/main.js` to its public URL. The endpoint should validate input, protect against spam, store data securely, and return a successful HTTP status when it accepts a submission. Do not put database passwords, service-role keys, or other secrets in browser JavaScript. Update the privacy notice to match your actual data handling before collecting responses.
+The HTML includes the Netlify form-detection attribute and a spam honeypot. Deploy this updated site to Netlify so its build can detect the form before submissions will be collected. If form detection is disabled for the site, enable it in Netlify's site settings first. The JavaScript sends URL-encoded form fields to the same site. Do not add private credentials to browser JavaScript. Update the privacy notice to describe how feedback is stored and who can access it.
 
 ## Project files
 

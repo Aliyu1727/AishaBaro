@@ -56,12 +56,14 @@
     <section class="gallery-section section-wrap" id="gallery">
       <div class="section-heading"><div><p class="eyebrow">MOMENTS THAT MATTER</p><h2>Behind the <em>scenes.</em></h2></div><p>A glimpse into the engagements, activities and experiences that shaped our first 100 days.</p></div>
       <div class="gallery-grid" id="gallery-grid"></div>
-      <p class="placeholder-note">Gallery tiles are placeholders. Replace them with your own event photographs in <code>js/main.js</code>.</p>
+      <p class="placeholder-note">Our gallery showcases memorable moments and highlights from our events.</p>
     </section>
 
     <section class="voice-section section-wrap" id="voice">
       <div class="voice-intro"><p class="eyebrow">THIS SPACE BELONGS TO YOU</p><h2>100 days.<br><em>Your voice matters.</em></h2><p>Leadership is not about what we say we have done; it is also about what the people we serve have experienced.</p><div class="voice-aside"><span>“</span><p>Your honest feedback helps us understand what is working and where we need to do better.</p></div></div>
-      <form class="feedback-form" id="feedback-form" novalidate>
+      <form class="feedback-form" id="feedback-form" name="student-feedback" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="student-feedback">
+        <p class="hidden"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-heading"><span class="form-step">01 / YOUR FEEDBACK</span><h3>Tell us about your experience</h3><p>Fields marked <b>*</b> are required. You can submit anonymously.</p></div>
         <div class="form-grid">
           <label class="field">Full name <span class="optional">OPTIONAL</span><input name="name" maxlength="80" placeholder="Your name"></label>
@@ -90,7 +92,7 @@
       <img class="closing-mark closing-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><p class="eyebrow">THANK YOU FOR THE TRUST</p><h2>100 days down.<br><em>A lifetime of service ahead.</em></h2><p>Thank you for the trust, support and constructive feedback.</p><strong class="closing-name">AISHA HUSSAIN BARO (ALPHA)</strong><span class="closing-role">Vice President, ADUSTECH SUG</span><p class="slogan">FROM STUDENT, FOR STUDENTS, WITH STUDENTS.</p><a class="button button-gold" href="#voice">Share your experience <span>↗</span></a>
     </section>
   </main>
-  <footer class="footer"><div class="footer-top"><a class="brand footer-brand" href="#home"><img class="brand-mark header-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><span><b>AISHA BARO</b><small>VICE PRESIDENT · ADUSTECH SUG</small></span></a><div class="footer-links"><a href="#milestone">Milestone</a><a href="#impact">Our Impact</a><a href="#gallery">Gallery</a><a href="#voice">People's Voice</a><a href="#next">Next 100 Days</a></div><div class="social-links"><a href="#" aria-label="Instagram placeholder">ig</a><a href="#" aria-label="Facebook placeholder">f</a><a href="#" aria-label="X placeholder">𝕏</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Aisha Hussain Baro. All rights reserved.</span><span>Made with purpose, for students.</span></div></footer>
+  <footer class="footer"><div class="footer-top"><a class="brand footer-brand" href="#home"><img class="brand-mark header-logo" src="assets/images/SUGLogo.jpeg" alt="ADUSTECH Students' Union Government logo"><span><b>ALPHA</b><small>VICE PRESIDENT · ADUSTECH SUG</small></span></a><div class="footer-links"><a href="#milestone">Milestone</a><a href="#impact">Our Impact</a><a href="#gallery">Gallery</a><a href="#voice">People's Voice</a><a href="#next">Next 100 Days</a></div><div class="social-links"><a href="#" aria-label="Instagram placeholder">ig</a><a href="#" aria-label="Facebook placeholder">f</a><a href="#" aria-label="X placeholder">𝕏</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Aisha Hussain Baro. All rights reserved.</span><span>Made with purpose, for students.</span></div></footer>
 
   <dialog class="lightbox" id="lightbox"><button class="lightbox-close" aria-label="Close image">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><div class="lightbox-content"><div class="lightbox-art"></div><p class="lightbox-caption"></p></div><button class="lightbox-next" aria-label="Next image">›</button></dialog>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
